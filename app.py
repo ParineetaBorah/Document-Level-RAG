@@ -38,7 +38,7 @@ def convert_to_images_endpoint(request: PDFRequest):
         return {"status": "success", "collection_name": db, "message": "PDF processed and vector store created."}
     except Exception as e:
         logger.error(f"Error processing PDF at {pdf_path}: {e}")
-        return {"status": "error", "message": str(e)}
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @app.post("/get_answer/")
