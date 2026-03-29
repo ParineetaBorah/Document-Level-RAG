@@ -86,7 +86,7 @@ class MultimodalRAG:
 
             prompt+='''Generate a comprehensive, searchable description from the text, tables and images provided that covers:
             - Key topics and concepts discussed
-            - Questions that this conetnt could answer
+            - Questions that this content could answer
             - Important data points from the tables
             - Any notable relationships or insights
             - Visual content analysis(charts, diagrams, patterns in images)
@@ -110,7 +110,7 @@ class MultimodalRAG:
         
         except Exception as e:
             print(f"Error generating summary: {e}")
-            return f"{text[300:]}..."
+            return f"{text[:300]}..."
             
     def create_document_langchain(self, chunks):
         langchain_document = []
@@ -154,7 +154,7 @@ class MultimodalRAG:
     def create_vector_store(self, documents, persist_directory = "./chroma_db"):
         embedding_model = OpenAIEmbeddings(model = 'text-embedding-3-small')
 
-        print(f"CReatig vector store in directory: {persist_directory} ...")
+        print(f"Creating vector store in directory: {persist_directory} ...")
         collection_name = os.path.splitext(self.pdf_name)[0]
         vector_store = Chroma.from_documents(
             documents,
