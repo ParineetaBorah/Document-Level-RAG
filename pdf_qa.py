@@ -13,10 +13,7 @@ from langchain_chroma import Chroma
 from langchain_core.messages import HumanMessage
 from dotenv import load_dotenv
 
-
-
 load_dotenv()
-
 
 
 class MultimodalRAG:
@@ -89,7 +86,7 @@ class MultimodalRAG:
 
             prompt+='''Generate a comprehensive, searchable description from the text, tables and images provided that covers:
             - Key topics and concepts discussed
-            - Questions that this conetnt could answer
+            - Questions that this content could answer
             - Important data points from the tables
             - Any notable relationships or insights
             - Visual content analysis(charts, diagrams, patterns in images)
@@ -113,7 +110,7 @@ class MultimodalRAG:
         
         except Exception as e:
             print(f"Error generating summary: {e}")
-            return f"{text[300:]}..."
+            return f"{text[:300]}..."
             
     def create_document_langchain(self, chunks):
         langchain_document = []
@@ -121,7 +118,7 @@ class MultimodalRAG:
             print(f"Processing {idx}/{len(chunks)} chunk...")
             content_dict = self.separate_chunk_contents(chunk)
 
-            if content_dict["images"] or content_dict["tables"]:
+            if not (content_dict["images"] or content_dict["tables"]):
                 try: 
                     print(f"Generating AI summary for mixed content chunk ...")
                     content = self.ai_summary(content_dict["text"],
@@ -157,7 +154,7 @@ class MultimodalRAG:
     def create_vector_store(self, documents, persist_directory = "./chroma_db"):
         embedding_model = OpenAIEmbeddings(model = 'text-embedding-3-small')
 
-        print(f"CReatig vector store in directory: {persist_directory} ...")
+        print(f"Creating vector store in directory: {persist_directory} ...")
         collection_name = os.path.splitext(self.pdf_name)[0]
         vector_store = Chroma.from_documents(
             documents,
@@ -183,7 +180,7 @@ class MultimodalRAG:
     
     def generate_answer(self, chunks, query):
         try:
-            llm = ChatOpenAI(model="gpt-4o", temperature=0)
+            llm = ChatOpenAI(model="gpt-4o", temperature=1)
 
             prompt = f'''Based on the following documents, generate a concise and accurate answer:\n\n
             
