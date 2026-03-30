@@ -13,7 +13,7 @@ app=FastAPI()
 CHROMA_DB_ROOT = "./chroma_db"  
 PDF_ROOT = "./pdf"
 PDF_IMAGE_ROOT="./pdf_images"
-embedding_fn = OpenAIEmbeddings(model="text-embedding-3-small")
+embedding_fn = OpenAIEmbeddings(model="text-embedding-3-large")
 
 @app.post("/process_pdf/")
 def convert_to_images_endpoint(request: PDFRequest):
