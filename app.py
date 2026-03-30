@@ -45,7 +45,7 @@ def convert_to_images_endpoint(request: PDFRequest):
 def get_answer_endpoint(request: GenerateAnswerRequest):
     try:
         question = request.question
-        collection_name = os.path.splitext(request.collection_name)[0]
+        collection_name = request.collection_name
         pdf_path = os.path.join(PDF_ROOT, request.pdf_name)
         db = Chroma(
             collection_name=collection_name,
@@ -55,7 +55,7 @@ def get_answer_endpoint(request: GenerateAnswerRequest):
 
         rag = MultimodalRAG(pdf_path=pdf_path)
 
-        retrieved_chunks = rag.retriever(query = question, vector_store=db)
+        retrieved_chunks = rag.retriever(query = question, vector_store=db, k=1)
         answer  = rag.generate_answer(retrieved_chunks, query=question)        
         logger.info({"message": f"Generated answer for question: {question}"})
         return {"status": "success", "answer": answer}

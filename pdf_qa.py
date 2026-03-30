@@ -118,7 +118,7 @@ class MultimodalRAG:
             print(f"Processing {idx}/{len(chunks)} chunk...")
             content_dict = self.separate_chunk_contents(chunk)
 
-            if content_dict["images"] or content_dict["tables"]:
+            if not (content_dict["images"] or content_dict["tables"]):
                 try: 
                     print(f"Generating AI summary for mixed content chunk ...")
                     content = self.ai_summary(content_dict["text"],
@@ -180,7 +180,7 @@ class MultimodalRAG:
     
     def generate_answer(self, chunks, query):
         try:
-            llm = ChatOpenAI(model="gpt-4o", temperature=0)
+            llm = ChatOpenAI(model="gpt-4o", temperature=1)
 
             prompt = f'''Based on the following documents, generate a concise and accurate answer:\n\n
             
