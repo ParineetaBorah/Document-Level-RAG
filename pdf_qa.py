@@ -124,7 +124,7 @@ class MultimodalRAG:
             if content_dict["images"] or content_dict["tables"]:
                 try: 
                     print(f"Generating AI summary for mixed content chunk ...")
-                    content = self.ai_summary(content_dict["text"],
+                    content = self.ai_summary(content_dict["raw_text"],
                                             content_dict["tables"],
                                             content_dict["images"])
                     
@@ -218,7 +218,7 @@ class MultimodalRAG:
 
             message = HumanMessage(content=message_content)
             response = llm.invoke([message])
-            page_links = self.get_page_links(chunks)
+            page_links = self.get_page_links(chunks[0])
             answer = {"final_answer": response.content,
                       "page_links": page_links}
 
